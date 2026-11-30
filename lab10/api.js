@@ -52,7 +52,7 @@ export async function getJSON(url) {
 
 export async function loadTrails(url) {
   const data = await getJSON(url);
-  return data.trails ?? [];
+  return data?.trails ?? [];
 }
 
 
@@ -70,10 +70,10 @@ export async function loadTrails(url) {
 
 export function describeError(err) {
   if (err instanceof SyntaxError)
-    throw new Error("The server sent something that was not JSON.");
+    return "The server sent something that was not JSON.";
 
   if (err instanceof TypeError)
-    throw new Error("Could not reach the server. Check your connection.");
+    return "Could not reach the server. Check your connection.";
 
   return err.message;
 }

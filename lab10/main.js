@@ -13,6 +13,8 @@ const panels = {
   empty: document.getElementById("state-empty"),
   error: document.getElementById("state-error"),
 };
+const search = document.getElementById("search");
+const rating = document.getElementById("rating");
 
 /* show(state) — toggle d-none so exactly one panel is visible. */
 function show(state) {
@@ -49,6 +51,16 @@ function card(trail) {
   return col;
 }
 
+/* Student addition: Filter trails by name and difficulty rating. */
+function filterTrails(trails) {
+  const query = search.value.trim().toLowerCase();
+
+  return trails.filter(trail =>
+    trail.name.toLowerCase().includes(query) &&
+    (rating.value === "all" || trail.rating === rating.value)
+  );
+}
+
 /* load(url) — hand withState the four handlers:
 
      onLoading  show the spinner
@@ -66,11 +78,15 @@ function load(url) {
     onLoading: () => show("loading"),
 
     onLoaded: (trails) => {
+      const filtered = filterTrails(trails);
       panels.loaded.replaceChildren();
+      if (filtered.length === 0) {
+        show("empty");
+        return;
+      }
 
-      for (const trail of trails)
-        panels.loaded.append(card(trail));
-
+      for (const trail of filtered)
+        panels.loaded.appendChild(card(trail));
       show("loaded");
     },
 

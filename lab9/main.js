@@ -15,6 +15,8 @@ const panels = {
   empty: document.getElementById("state-empty"),
   loaded: document.getElementById("state-loaded"),
 };
+const search = document.getElementById("search");
+const rating = document.getElementById("rating");
 
 /* show(state) — toggle d-none so exactly ONE panel is visible.
 
@@ -64,7 +66,10 @@ async function load() {
   try {
     const promises = TRAIL_IDS.map(id => getTrailSafe(id));
     const results = await Promise.all(promises);
-    const items = results.filter(trail => trail !== null);
+    const items = results
+      .filter(trail => trail !== null)
+      .filter(trail => trail.name.toLowerCase().includes(search.value.trim().toLowerCase()))
+      .filter(trail => rating.value === "" || trail.rating === rating.value);
     const state = uiState({ items });
 
     panels.loaded.replaceChildren();

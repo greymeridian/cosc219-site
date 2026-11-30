@@ -1,4 +1,4 @@
-# COSC 219 Lab 09
+# COSC219 Lab 09
 
 ## Promise.all vs. Promise.allSettled
 
@@ -19,7 +19,7 @@ Bootstrap's responsive grid saved me the most work by allowing me to create a re
 
 ---
 
-# COSC 219 Lab 08
+# COSC219 Lab 08
 
 ## Changes
 
@@ -43,7 +43,7 @@ This lab focused on identifying and understanding the underlying causes of fault
 
 ---
 
-# COSC 219 Lab 7 — Trail Tracker
+# COSC219 Lab 07
 
 The trail list uses one delegated click listener so the Close, Reopen, and Delete buttons keep working after the rows are rebuilt.
 

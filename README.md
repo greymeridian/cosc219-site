@@ -1,3 +1,48 @@
+# COSC 219 Lab 09
+
+## Promise.all vs. Promise.allSettled
+
+I would use `Promise.all()` when all requests must succeed before proceeding, and `Promise.allSettled()` when partial success is acceptable.
+
+## Bootstrap
+
+Bootstrap's responsive grid saved me the most work by allowing me to create a responsive layout without writing custom CSS or media queries.
+
+**Live GitHub Pages URL**
+
+- [My GitHub Pages Site](https://greymeridian.github.io/cosc219-site/)
+
+**AI Usage Declaration**
+
+- VSCode Copilot: to speed up manual input by accepting autocomplete suggestions where appropriate.
+- ChatGPT: assisted with explaining syntax and troubleshooting.
+
+---
+
+# COSC 219 Lab 08
+
+## Changes
+
+- Corrected heading hierarchy and associated form controls with accessible labels.
+
+- Corrected CSS box sizing and restored visible keyboard focus indicators.
+
+- Replaced loose equality comparisons with strict equality comparisons.
+
+- Corrected numerical distance sorting and prevented mutation of the original trail data.
+
+- Replaced unsafe dynamic HTML rendering with safe DOM manipulation using textContent.
+
+- Prevented unintended page reloads during form submission.
+
+- Completed the debugging worksheet, documenting each fault's symptoms, identification method, cause, correction, and associated lecture material.
+
+### Debugging Reflection
+
+This lab focused on identifying and understanding the underlying causes of faults rather than simply correcting their symptoms. Browser developer tools, automated checks, and source code inspection were used to identify accessibility, CSS, JavaScript, and DOM manipulation issues while preserving the existing application's functionality.
+
+---
+
 # COSC 219 Lab 7 — Trail Tracker
 
 The trail list uses one delegated click listener so the Close, Reopen, and Delete buttons keep working after the rows are rebuilt.
